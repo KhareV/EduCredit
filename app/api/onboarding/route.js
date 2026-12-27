@@ -3,8 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import mongoose from "mongoose";
 
 // MongoDB connection string
-const MONGODB_URI =
-  "mongodb+srv://gholumolumola:yO71YzU61x8p6fk1@cluster0.zhua5vp.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+const MONGODB_URI = process.env.NEXT_MONGODB_URI;
 
 // Connect to MongoDB
 let cached = global.mongoose;
@@ -13,6 +12,10 @@ if (!cached) {
 }
 
 async function connectToDatabase() {
+  if (!MONGODB_URI) {
+    throw new Error("NEXT_MONGODB_URI environment variable is not defined");
+  }
+
   if (cached.conn) {
     return cached.conn;
   }
